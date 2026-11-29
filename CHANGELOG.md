@@ -10,6 +10,23 @@ and commit log.
 
 ## [Unreleased]
 
+### Added
+- **`dpl.read_fh` reads Heidelberg-format (`.fh`) ring-width files** — the format
+  written by TSAP-Win / CDendro and widely used in European dendroarchaeology. A
+  port of dplR's `read.fh`, extended in two ways: it also parses `Chrono` /
+  `HalfChrono` blocks (a built chronology's mean width, with the per-year sample
+  depth kept on `df.attrs["dplpy_fh_sampledepth"]`), and it keeps the full
+  per-series header metadata the format carries — coordinates, elevation,
+  species, pith, sapwood, bark (WaldKante), location — on
+  `df.attrs["dplpy_fh_metadata"]`. Raw `Tree`/`Single` series and chronologies are
+  returned together as columns of one year-indexed rwl frame (the series' kinds
+  are recorded on `df.attrs["dplpy_fh_type"]`), so the result flows straight into
+  `detrend`/`chron`. Tree/core IDs and pith offsets (`MissingRingsBefore`) are
+  surfaced on `df.attrs["ids"]`/`["po"]` when present, units are honoured
+  (default hundredths of a mm → mm), and a `BC_correction` option handles series
+  that cross the BC/AD boundary. `dpl.readers` reads `.fh` files too (by suffix,
+  by content sniffing, or `format="fh"`).
+
 ## [0.11.0] - 2026-11-24
 
 ### Removed

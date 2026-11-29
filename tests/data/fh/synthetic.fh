@@ -1,0 +1,52 @@
+HEADER:
+KeyCode=A
+Length=4
+DateEnd=2000
+Unit=1/1000mm
+TreeNo=1
+CoreNo=1
+SiteCode=SX
+MissingRingsBefore=3
+Species=Abies alba Mill.
+Location=Test Forest
+Latitude=42.79289
+Longitude=0.03138
+Elev=1270
+Pith=OK
+WaldKante=WKE
+DATA:Tree
+1000
+2000
+1500
+2500
+HEADER:
+KeyCode=B
+Length=3
+DateEnd=2000
+TreeNo=2
+CoreNo=1
+SiteCode=SX
+DATA:Tree
+120 ;a comment
+130
+140
+HEADER:
+KeyCode=BC1
+Length=5
+DateBegin=-5
+DateEnd=-1
+TreeNo=3
+CoreNo=1
+SiteCode=SX
+DATA:Tree
+100
+110
+120
+130
+140
+HEADER:
+KeyCode=C
+Length=2
+DateEnd=2000
+DATA:Quadro
+50 50

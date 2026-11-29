@@ -23,6 +23,7 @@ one-to-one. The biggest differences are ergonomic rather than conceptual:
 | `read.rwl`, `read.tucson`, `read.compact` | `readers` | Auto-detects format; reads a local path or a URL |
 | `read.crn` | `read_crn` | Single, stacked, and combined multi-site files |
 | `read.ids` | `read_ids` | Site–tree–core parsing |
+| `read.fh` | `read_fh` | Heidelberg (`.fh`) format; also parses `Chrono` blocks and keeps full per-series metadata |
 | `write.rwl` / `write.tucson` | `writers(..., format="rwl")` | Returns the path written |
 | `write.crn` | `writers(..., format="crn")` | |
 | `combine.rwl` | `combine_rwl` | |

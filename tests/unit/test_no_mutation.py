@@ -298,10 +298,10 @@ def test_sweep_covers_every_public_transform():
     # not a reader/writer/plot/CLI helper must have a case above.
     exempt = {
         # I/O, metadata, and non-frame helpers
-        "readers", "readers_url", "metadata", "read_crn", "read_ids", "writers",
+        "readers", "metadata", "read_crn", "read_ids", "writers",
         "read_tridas", "write_tridas", "to_lipd", "from_lipd", "lipd_metadata",
         "SiteMetadata", "TridasProject", "TridasMetadata", "help", "readme",
-        "read_pos", "PosCollection",
+        "read_pos", "PosCollection", "read_fh",
         # climate-response functions: driven by climate data, not the ca533
         # ring-width fixtures this sweep uses -- each carries its own
         # non-mutation test in its own module.

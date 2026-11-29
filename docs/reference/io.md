@@ -67,3 +67,7 @@ guide for worked examples.
 ## PosCollection
 
 ::: dplpy.read_pos.PosCollection
+
+## read_fh
+
+::: dplpy.read_fh.read_fh

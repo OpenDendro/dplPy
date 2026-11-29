@@ -83,6 +83,7 @@ from .common_interval import common_interval
 from .agedepspline import ads
 from .pith import po_to_wc, wc_to_po, yrs_to_pith
 from .read_pos import read_pos, PosCollection
+from .read_fh import read_fh
 from .climate import seascorr, SeascorrResult
 from .climate_response import climate_response, ClimateResponseResult
 from .pcreg import pcreg, PcregResult
@@ -148,6 +149,7 @@ __all__ = [
     "po_to_wc",
     "yrs_to_pith",
     "read_pos",
+    "read_fh",
     "PosCollection",
     "seascorr",
     "climate_response",

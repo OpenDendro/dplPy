@@ -101,6 +101,28 @@ that concatenate many sites' chronologies. Bunched negative (BC/BCE) years parse
 correctly, so long chronologies read as expected. Use `split_by_site=True` to
 return separate frames per site block.
 
+## Heidelberg files with `read_fh`
+
+`read_fh` reads Heidelberg-format (`.fh`) files — written by TSAP-Win and
+CDendro, and common in European dendroarchaeology:
+
+```python
+rwl = dpl.read_fh("GR11.fh")
+```
+
+The format is a sequence of `HEADER:` metadata blocks, each followed by one
+`DATA:` block. Raw ring widths (`DATA:Tree` / `DATA:Single`) and built
+chronologies (`DATA:Chrono` / `DATA:HalfChrono`) are returned together as columns
+of one year-indexed ring-width frame — `df.attrs["dplpy_fh_type"]` records which
+columns are raw series and which are chronologies, and each chronology's per-year
+sample depth is kept on `df.attrs["dplpy_fh_sampledepth"]`. The rich per-series
+header metadata the format carries (coordinates, elevation, species, pith,
+sapwood, bark, location) is kept on `df.attrs["dplpy_fh_metadata"]`; tree/core IDs
+and pith offsets, where present, appear on `df.attrs["ids"]` and `df.attrs["po"]`.
+Ring widths are scaled by each series' `Unit` (default: hundredths of a mm → mm),
+and `BC_correction=True` shifts series that cross the BC/AD boundary off the
+non-existent year 0. `dpl.readers` also reads `.fh` files directly.
+
 ## Combining collections with `combine_rwl`
 
 `combine_rwl` merges ring-width datasets onto a common year index, following

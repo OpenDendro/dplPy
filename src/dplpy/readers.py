@@ -140,16 +140,18 @@ def readers(filename, skip_lines=0, header=None, strict=True, format=None,
         how many of the first PHYSICAL lines of the file to skip before anything
         else (blank and comment lines count). The skipped lines are recorded on
         ``df.attrs["dplpy_skipped_lines"]``.
-    format : {None, "tucson", "csv", "tridas", "pos"}, default None
+    format : {None, "tucson", "csv", "tridas", "pos", "fh"}, default None
         force the file format regardless of suffix (case-insensitive). ``None``
         infers it: .csv as CSV, .rwl/.raw as Tucson, .xml as TRiDaS, .pos (or a
-        directory of them) as CooRecorder, any other suffix by sniffing content.
-        ("rwl"/"raw" are aliases for "tucson"; "xml" for "tridas".) A TRiDaS file is
-        parsed and, for the common single-table case, returned as one ring-width
-        DataFrame; a multi-table or chronology TRiDaS file raises with a pointer to
-        ``dpl.read_tridas()``. A CooRecorder .pos file (or a directory of them) is
-        read into one whole-ring DataFrame; use ``dpl.read_pos()`` for the full
-        result (earlywood/latewood, attributes, coordinates).
+        directory of them) as CooRecorder, .fh as Heidelberg, any other suffix by
+        sniffing content. ("rwl"/"raw" are aliases for "tucson"; "xml" for
+        "tridas".) A TRiDaS file is parsed and, for the common single-table case,
+        returned as one ring-width DataFrame; a multi-table or chronology TRiDaS
+        file raises with a pointer to ``dpl.read_tridas()``. A CooRecorder .pos
+        file (or a directory of them) is read into one whole-ring DataFrame; use
+        ``dpl.read_pos()`` for the full result (earlywood/latewood, attributes,
+        coordinates). A Heidelberg .fh file is read into one ring-width DataFrame;
+        use ``dpl.read_fh()`` for the ``BC_correction`` option.
     strict : bool, default True
         ``True`` refuses a file with an unrecoverable problem (fail-loud). ``False``
         (salvage) recovers as much as possible: a self-overlapping or
@@ -213,7 +215,7 @@ def readers(filename, skip_lines=0, header=None, strict=True, format=None,
     # suffix; otherwise sniff the content so a Tucson file with a nonstandard
     # extension (e.g. .txt) still reads.
     if format is not None:
-        f = _normalize_choice(format, ("tucson", "rwl", "raw", "csv", "tridas", "xml", "pos"),
+        f = _normalize_choice(format, ("tucson", "rwl", "raw", "csv", "tridas", "xml", "pos", "fh"),
                               "format")
         fmt = {"rwl": "tucson", "raw": "tucson", "xml": "tridas"}.get(f, f)
     elif filename.upper().endswith(".CSV"):
@@ -222,6 +224,8 @@ def readers(filename, skip_lines=0, header=None, strict=True, format=None,
         fmt = "tucson"
     elif filename.upper().endswith(".XML"):
         fmt = "tridas"
+    elif filename.upper().endswith(".FH"):
+        fmt = "fh"           # Heidelberg format
     elif filename.upper().endswith(".POS") or os.path.isdir(filename):
         fmt = "pos"          # a .pos file, or a directory of .pos files
     else:
@@ -249,6 +253,13 @@ def readers(filename, skip_lines=0, header=None, strict=True, format=None,
     if fmt == "pos":
         from .read_pos import read_pos_single
         return read_pos_single(filename)
+
+    # Heidelberg .fh: a sequence of HEADER:/DATA: blocks (TSAP-Win / CDendro).
+    # Delegate to read_fh and return the ring-width frame; use dpl.read_fh() for
+    # the BC_correction option.
+    if fmt == "fh":
+        from .read_fh import read_fh_single
+        return read_fh_single(filename, encoding=encoding, verbose=verbose)
 
     # open the input file and read its data into a pandas dataframe
     if fmt == "csv":
@@ -940,6 +951,9 @@ def _sniff_format(filename, is_url):
     # CooRecorder .pos: first line declares a DENDRO coordinate file.
     if lines and "DENDRO" in lines[0]:
         return "pos"
+    # Heidelberg .fh: a HEADER: block at the top.
+    if any(ln.strip() == "HEADER:" for ln in lines[:5]):
+        return "fh"
     sample = []
     for ln in lines:
         ln = ln.rstrip("\r\n")
